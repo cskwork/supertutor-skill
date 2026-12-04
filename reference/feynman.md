@@ -69,17 +69,18 @@ Hard rules on the protocol:
 
 After each explanation, find the **first** gap present, name its `gapType`, and return **exactly one**
 Socratic question - the `followUpQuestion`. Never dump the whole list; that overwhelms and discourages.
-These six strings are the enum the `STRUCTURE` sub-gate checks in `lesson-claims.json`; use them
-verbatim.
+The `gapType` column holds the exact strings the `STRUCTURE` sub-gate accepts in `lesson-claims.json`
+(plus `none` for a gap-free restatement); write those, never the label. The label is how you name the
+gap to the learner.
 
-| `gapType` | Plain meaning | Tell-tale sign | The fix-question (`followUpQuestion`) |
-|---|---|---|---|
-| `missing causal chain` | Says *what* happens but not *why* or *how* | "It just sinks." / states the outcome, skips the mechanism | "What causes X to happen - walk me through it in order?" |
-| `circular definition` | Uses the target word to define itself | "Osmosis is when osmotic pressure causes osmosis." | "Explain that without using the word [term]." |
-| `undefined jargon` | Drops a technical term without unpacking it | "Because of buoyancy." (term, not mechanism) | "What does [term] mean in plain language?" |
-| `missing boundary` | Cannot say where the concept stops applying | Treats the rule as universal | "Give me one example where this would NOT be true." |
-| `missing concrete example` | States the rule only in the abstract | All principle, no instance | "Give me one real instance of this you could point to." |
-| `broken analogy` | Analogy fails under a specific new scenario | "It's like a sponge." (does not predict) | "If your analogy holds, what happens when [modified scenario]?" |
+| `gapType` | Label | Plain meaning | Tell-tale sign | The fix-question (`followUpQuestion`) |
+|---|---|---|---|---|
+| `causal` | missing causal chain | Says *what* happens but not *why* or *how* | "It just sinks." / states the outcome, skips the mechanism | "What causes X to happen - walk me through it in order?" |
+| `circular` | circular definition | Uses the target word to define itself | "Osmosis is when osmotic pressure causes osmosis." | "Explain that without using the word [term]." |
+| `jargon` | undefined jargon | Drops a technical term without unpacking it | "Because of buoyancy." (term, not mechanism) | "What does [term] mean in plain language?" |
+| `boundary` | missing boundary | Cannot say where the concept stops applying | Treats the rule as universal | "Give me one example where this would NOT be true." |
+| `example` | missing concrete example | States the rule only in the abstract | All principle, no instance | "Give me one real instance of this you could point to." |
+| `analogy` | broken analogy | Analogy fails under a specific new scenario | "It's like a sponge." (does not predict) | "If your analogy holds, what happens when [modified scenario]?" |
 
 Selection rule when several gaps coexist: grade the **most foundational** first. A `circular
 definition` or `undefined jargon` blocks everything above it, so clear those before `missing boundary`
@@ -146,10 +147,12 @@ Every graded restatement writes one entry into `lesson-claims.json` (schema in `
 - `workedExample` - a concrete solved instance like the ice case, not an analogy and not a restated
   definition.
 - `restatementPrompt` - the own-words prompt you ended on.
-- `grading` - exactly `{gapType, followUpQuestion}` with `gapType` from the six-string enum above and a
-  single follow-up question. The `STRUCTURE` sub-gate FAILS on a multi-question dump or an ungraded
+- `gradings[]` - a top-level array (never nested inside a concept): one `{conceptId, gapType,
+  followUpQuestion}` per graded restatement, `gapType` from the `gapType` column above, and a single
+  follow-up question. The `STRUCTURE` sub-gate FAILS on a multi-question dump or an ungraded
   restatement; the `HINT-LADDER` sub-gate FAILS on a Level-3 bottom-out with no recorded Level-1 and
-  Level-2 attempt, and on any "I don't know" not followed by a level-down next turn.
+  Level-2 attempt, and on any "I don't know" followed by a same-level hint on the same stuck point
+  (switch to a lower hint or a `phase: "teach"` explanation instead).
 
 The tutor never runs the gate on its own work - the independent **pedagogy-critic** does (see
 `interview-check.md`). Append new turns; never silently rewrite a prior claim.

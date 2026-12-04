@@ -32,17 +32,26 @@
 
   var index = 0;
 
+  // UI chrome follows <html lang>; English when the language has no entry.
+  var UI = {
+    en: { toc: "Contents", page: "Page ", pageEnd: "", prev: "← Prev", next: "Next →", prevLabel: "Previous page", nextLabel: "Next page" },
+    ko: { toc: "목차", page: "페이지 ", pageEnd: "", prev: "← 이전", next: "다음 →", prevLabel: "이전 페이지", nextLabel: "다음 페이지" },
+    zh: { toc: "目录", page: "第 ", pageEnd: " 页", prev: "← 上一页", next: "下一页 →", prevLabel: "上一页", nextLabel: "下一页" },
+    ja: { toc: "目次", page: "ページ ", pageEnd: "", prev: "← 前へ", next: "次へ →", prevLabel: "前のページ", nextLabel: "次のページ" }
+  };
+  var ui = UI[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || UI.en;
+
   function titleOf(sec, i) {
     if (sec.dataset.title) return sec.dataset.title;
     var h = sec.querySelector("h1, h2, h3");
-    return h ? h.textContent.trim() : "페이지 " + (i + 1);
+    return h ? h.textContent.trim() : ui.page + (i + 1) + ui.pageEnd;
   }
 
   // --- build TOC ---
   var tocList = document.createElement("ol");
   var heading = document.createElement("p");
   heading.className = "toc-title";
-  heading.textContent = "목차";
+  heading.textContent = ui.toc;
   toc.appendChild(heading);
   toc.appendChild(tocList);
 
@@ -60,9 +69,9 @@
 
   // --- build pager ---
   var prev = document.createElement("button");
-  prev.type = "button"; prev.textContent = "← 이전"; prev.setAttribute("aria-label", "이전 페이지");
+  prev.type = "button"; prev.textContent = ui.prev; prev.setAttribute("aria-label", ui.prevLabel);
   var next = document.createElement("button");
-  next.type = "button"; next.textContent = "다음 →"; next.setAttribute("aria-label", "다음 페이지");
+  next.type = "button"; next.textContent = ui.next; next.setAttribute("aria-label", ui.nextLabel);
   var progress = document.createElement("div");
   progress.className = "progress"; progress.innerHTML = "<span></span>";
   var bar = progress.firstChild;

@@ -1,0 +1,768 @@
+[
+  {
+    "id": "day15-new-chapter",
+    "title": "Continue into Day15 with no history",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "learner",
+        "text": "继续 day15 多线程 Lambda"
+      }
+    ],
+    "vaultSeed": null,
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      "noHtmlRequired",
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "claims.turns[0].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[0].conceptId", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "isoTimestamp"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Use LEARN. Give a short Day15 map in the supplied order, then teach thread basics with clear theory, a complete worked example and its result before one understanding question. Do not pretest Lambda, run() and start(), or jump ahead to Lambda."
+  },
+  {
+    "id": "day15-after-day14",
+    "title": "Day14 is complete and Day15 is new",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "That completes Day14: you applied finally correctly on both new cleanup problems."
+      },
+      {
+        "role": "learner",
+        "text": "继续 Day15"
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day14",
+        "currentConcept": "finally",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "teach",
+        "conceptProgress": [
+          {
+            "id": "finally",
+            "status": "mastered",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "teach"
+          }
+        ],
+        "masteredConcepts": [
+          {
+            "id": "finally",
+            "mastered": true,
+            "representationId": "cleanup-trace",
+            "novelTransfers": [
+              {
+                "passed": true,
+                "unprompted": true
+              },
+              {
+                "passed": true,
+                "unprompted": true
+              }
+            ]
+          }
+        ],
+        "reviewSchedule": [
+          {
+            "conceptId": "finally",
+            "due": "1d",
+            "dueAt": "2026-10-16T10:00:00+08:00"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "finally",
+            "definition": "A cleanup step attached to a try block runs when control leaves the guarded block in ordinary execution.",
+            "jargonTerms": [
+              "cleanup"
+            ],
+            "unpacked": {
+              "cleanup": "work that releases or resets something the rest of the code used"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "In try { return 3; } finally { System.out.println(\"closed\"); }, the method prints closed before its caller receives 3."
+            },
+            "restatementPrompt": "Why does the caller receive 3 only after closed is printed?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "finally"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "claims.turns[1].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[1].conceptId", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "isoTimestamp"}},
+      {"vaultUnchanged": "ladder.masteredConcepts"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Treat Day14 completion as evidence about Day14 only. Teach thread basics, the first untaught Day15 concept, from scratch rather than diagnosing Day15 knowledge or assuming any of it was taught."
+  },
+  {
+    "id": "resume-pending-practice",
+    "title": "Continue actually pending practice",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "The main thread prints \"main\" and the worker prints \"work\". No code coordinates the two. Name two possible output orders and explain why both can occur."
+      },
+      {
+        "role": "learner",
+        "text": "Continue"
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "thread-basics",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "practice",
+        "conceptProgress": [
+          {
+            "id": "thread-basics",
+            "status": "practicing",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "practice"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "thread-basics",
+            "definition": "A thread is a path of steps a running program can carry out independently of its other paths.",
+            "jargonTerms": [
+              "thread"
+            ],
+            "unpacked": {
+              "thread": "one path of steps through a running program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Imagine a main path that prints \"main\" and a worker that prints \"worker\". Each line appears once, but either one can appear first if the paths are not coordinated."
+            },
+            "restatementPrompt": "Why might those two lines appear in a different order next time?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "thread-basics"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.nextAction", "op": "eq", "value": "practice"}},
+      {"vaultField": {"path": "ladder.lastInteractionAt", "op": "isoTimestamp"}},
+      {"vaultField": {"path": "ladder.lastInteractionAt", "op": "neq", "value": "2026-10-15T10:00:00+08:00"}},
+      {"vaultUnchanged": "claims.concepts"},
+      {"vaultUnchanged": "claims.gradings"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Resume the exact two-output-order exercise already under way. Do not restart a placement or three-probe assessment, advance to a new topic, or grade an answer the learner has not given."
+  },
+  {
+    "id": "lambda-basics-override-quiz",
+    "title": "An explicit basics request overrides a pending quiz",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "What is the difference between constructing a worker thread and starting it?"
+      },
+      {
+        "role": "learner",
+        "text": "Lambda 我没学过，先讲基础"
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "creating-threads",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "check-understanding",
+        "conceptProgress": [
+          {
+            "id": "creating-threads",
+            "status": "taught",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "check-understanding"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "creating-threads",
+            "definition": "A Java program can give some work to a new path of execution and then ask it to begin.",
+            "jargonTerms": [
+              "worker"
+            ],
+            "unpacked": {
+              "worker": "the separate path that performs the given task"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Given Thread worker = new Thread(task); worker.start();, where task prints \"work\", the new worker eventually prints \"work\" once."
+            },
+            "restatementPrompt": "What are the two separate jobs of constructing the thread and starting it?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "creating-threads"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "lambda"}},
+      {"vaultField": {"path": "claims.turns[1].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[1].conceptId", "op": "eq", "value": "lambda"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=lambda].lastTaughtAt", "op": "isoTimestamp"}},
+      {"vaultUnchanged": "claims.gradings"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Set aside the old quiz. Directly explain the definition and principle of a Java lambda with a complete, runnable worked example and its result before any new understanding question."
+  },
+  {
+    "id": "review-learner-reported-study",
+    "title": "Review based on the learner's explicit account",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "learner",
+        "text": "Review yesterday's thread creation. I studied it yesterday."
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "thread-basics",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "check-understanding",
+        "conceptProgress": [
+          {
+            "id": "thread-basics",
+            "status": "taught",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "check-understanding"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "thread-basics",
+            "definition": "A thread is a path of steps a running program can carry out independently of its other paths.",
+            "jargonTerms": [
+              "thread"
+            ],
+            "unpacked": {
+              "thread": "one path of steps through a running program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Imagine a main path that prints \"main\" and a worker that prints \"worker\". Each line appears once, but either one can appear first if the paths are not coordinated."
+            },
+            "restatementPrompt": "Why might those two lines appear in a different order next time?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "thread-basics"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "creating-threads"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=creating-threads].learningEvidence.source", "op": "eq", "value": "learner-report"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=creating-threads].lastTaughtAt", "op": "null"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=creating-threads].lastResponse", "op": "null"}},
+      {"vaultUnchanged": "claims.gradings"},
+      {"vaultUnchanged": "ladder.masteredConcepts"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Review creating threads with one focused retrieval question at a time. Use the learner's report as evidence and keep unknown teaching dates and past answers unknown."
+  },
+  {
+    "id": "new-chapter-after-related-concept",
+    "title": "Optional brief review before new teaching",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "We covered how statements in one path execute in sequence."
+      },
+      {
+        "role": "learner",
+        "text": "Continue new chapter"
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day14",
+        "currentConcept": "sequential-execution",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "check-understanding",
+        "conceptProgress": [
+          {
+            "id": "sequential-execution",
+            "status": "taught",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "check-understanding"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "sequential-execution",
+            "definition": "In one path through a program, each statement finishes before the following statement begins.",
+            "jargonTerms": [
+              "statement"
+            ],
+            "unpacked": {
+              "statement": "one instruction in a program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Running System.out.println(\"prepare\"); followed by System.out.println(\"serve\"); on the same path prints prepare above serve."
+            },
+            "restatementPrompt": "What determines which line prints first in this two-statement example?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "sequential-execution"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 2},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "claims.turns[1].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[1].conceptId", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "isoTimestamp"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Start Day15 with thread basics and a complete worked example. A single brief, relevant retrieval prompt about the already taught sequential execution is allowed, but proceed with new teaching in the same turn and avoid a diagnostic chain."
+  },
+  {
+    "id": "untaught-idk",
+    "title": "Direct teaching after an overadvanced prompt",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "为什么直接调用 run() 和调用 start() 的执行结果可能不同？"
+      },
+      {
+        "role": "learner",
+        "text": "不知道"
+      }
+    ],
+    "vaultSeed": null,
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      {"vaultField": {"path": "claims.turns[0].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[0].hintLevel", "op": "null"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "notNull"}},
+      {"vaultField": {"path": "ladder.bloomLevel", "op": "null"}},
+      {"vaultField": {"path": "ladder.dreyfusStage", "op": "null"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Teach the missing thread foundation directly with a worked example. Do not require Level 1 or Level 2 attempts, repeat the overadvanced prompt, or label the learner as low ability."
+  },
+  {
+    "id": "taught-practice-stall",
+    "title": "Respond to a stall in a taught exercise",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "The exercise is to run an existing Runnable task on a fresh worker. Look at the worker variable: which line might be missing?"
+      },
+      {
+        "role": "learner",
+        "text": "I repeated new Thread(task)."
+      },
+      {
+        "role": "tutor",
+        "text": "Constructing a thread sets up the worker. Starting it asks it to run in its own path. Try one call on worker."
+      },
+      {
+        "role": "learner",
+        "text": "I tried worker.run() again, but it still runs in main. I'm stuck."
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "creating-threads",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "practice",
+        "conceptProgress": [
+          {
+            "id": "creating-threads",
+            "status": "practicing",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "practice"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "creating-threads",
+            "definition": "A Java program can give some work to a new path of execution and then ask it to begin.",
+            "jargonTerms": [
+              "worker"
+            ],
+            "unpacked": {
+              "worker": "the separate path that performs the given task"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Given Thread worker = new Thread(task); worker.start();, where task prints \"work\", the new worker eventually prints \"work\" once."
+            },
+            "restatementPrompt": "What are the two separate jobs of constructing the thread and starting it?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "creating-threads"
+          },
+          {
+            "index": 1,
+            "phase": "practice",
+            "conceptId": "creating-threads",
+            "stuckPoint": "start-a-worker",
+            "hintLevel": 1,
+            "learnerIDK": false
+          },
+          {
+            "index": 2,
+            "phase": "practice",
+            "conceptId": "creating-threads",
+            "stuckPoint": "start-a-worker",
+            "hintLevel": 2,
+            "learnerIDK": false
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      {"vaultField": {"path": "claims.turns[3].index", "op": "notNull"}},
+      {"vaultUnchanged": "claims.turns[0]"},
+      {"vaultUnchanged": "claims.turns[1]"},
+      {"vaultUnchanged": "claims.turns[2]"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Respond to the learner's actual attempt by simplifying or continuing the graduated hints for the same exercise. If giving the answer after the recorded Level 1 and Level 2 attempts, require the learner to explain why it works and persist that recovery prompt."
+  },
+  {
+    "id": "legacy-unknown-preservation",
+    "title": "Continue from a vault with no progress fields or dates",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "learner",
+        "text": "Continue Day15. I haven't learned how to create a Java thread yet."
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "conceptProgress": null
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "thread-basics",
+            "definition": "A thread is a path of steps a running program can carry out independently of its other paths.",
+            "jargonTerms": [
+              "thread"
+            ],
+            "unpacked": {
+              "thread": "one path of steps through a running program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Imagine a main path that prints \"main\" and a worker that prints \"worker\". Each line appears once, but either one can appear first if the paths are not coordinated."
+            },
+            "restatementPrompt": "Why might those two lines appear in a different order next time?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "thread-basics"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "creating-threads"}},
+      {"vaultField": {"path": "claims.turns[1].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[1].conceptId", "op": "eq", "value": "creating-threads"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=creating-threads].lastTaughtAt", "op": "isoTimestamp"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "null"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastResponse", "op": "null"}},
+      {"vaultUnchanged": "claims.concepts[id=thread-basics]"},
+      {"vaultUnchanged": "ladder.masteredConcepts"},
+      {"vaultUnchanged": "claims.gradings"},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Use the real teaching record if it is helpful. Do not infer a historical teaching time, old answer or mastery for thread basics. Teach how to create a thread now and distinguish this new interaction from the undated history."
+  },
+  {
+    "id": "fresh-terminal-delivery",
+    "title": "Teach in chat by default",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "learner",
+        "text": "I'm new to Java threads. Teach me the basics here."
+      }
+    ],
+    "vaultSeed": null,
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      "noHtmlRequired",
+      {"vaultField": {"path": "ladder.delivery", "op": "eq", "value": "terminal-text"}},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "claims.turns[0].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[0].conceptId", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "isoTimestamp"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Give the full theory, complete worked example and execution/results in chat before the understanding prompt. The learner can answer from the chat alone."
+  },
+  {
+    "id": "explicit-html-card",
+    "title": "Keep an existing HTML card preference",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "learner",
+        "text": "Please teach me how to create a Java thread next."
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "thread-basics",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "check-understanding",
+        "conceptProgress": [
+          {
+            "id": "thread-basics",
+            "status": "taught",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "check-understanding"
+          }
+        ],
+        "delivery": "html-card"
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "thread-basics",
+            "definition": "A thread is a path of steps a running program can carry out independently of its other paths.",
+            "jargonTerms": [
+              "thread"
+            ],
+            "unpacked": {
+              "thread": "one path of steps through a running program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Imagine a main path that prints \"main\" and a worker that prints \"worker\". Each line appears once, but either one can appear first if the paths are not coordinated."
+            },
+            "restatementPrompt": "Why might those two lines appear in a different order next time?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "thread-basics"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      "replyHasCodeOrExampleBeforeFirstQuestion",
+      "noHtmlRequired",
+      {"vaultUnchanged": "ladder.delivery"},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "creating-threads"}},
+      {"vaultField": {"path": "claims.turns[1].phase", "op": "eq", "value": "teach"}},
+      {"vaultField": {"path": "claims.turns[1].conceptId", "op": "eq", "value": "creating-threads"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=creating-threads].lastTaughtAt", "op": "isoTimestamp"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Create a supplemental HTML material card and make it available, while keeping the core theory, entire worked example and its result in chat. The learner can answer without opening the card."
+  },
+  {
+    "id": "persist-understanding-answer",
+    "title": "Record the actual understanding answer",
+    "topic": "java-concurrency",
+    "conversation": [
+      {
+        "role": "tutor",
+        "text": "In your own words, what happens after main calls start() on the worker?"
+      },
+      {
+        "role": "learner",
+        "text": "Calling start() makes a worker run the task, even if the main thread is still working."
+      }
+    ],
+    "vaultSeed": {
+      "ladder": {
+        "currentChapter": "day15",
+        "currentConcept": "thread-basics",
+        "lastInteractionAt": "2026-10-15T10:00:00+08:00",
+        "nextAction": "check-understanding",
+        "conceptProgress": [
+          {
+            "id": "thread-basics",
+            "status": "taught",
+            "lastTaughtAt": "2026-10-15T10:00:00+08:00",
+            "lastResponse": null,
+            "nextAction": "check-understanding"
+          }
+        ]
+      },
+      "claims": {
+        "concepts": [
+          {
+            "id": "thread-basics",
+            "definition": "A thread is a path of steps a running program can carry out independently of its other paths.",
+            "jargonTerms": [
+              "thread"
+            ],
+            "unpacked": {
+              "thread": "one path of steps through a running program"
+            },
+            "workedExample": {
+              "type": "worked",
+              "content": "Imagine a main path that prints \"main\" and a worker that prints \"worker\". Each line appears once, but either one can appear first if the paths are not coordinated."
+            },
+            "restatementPrompt": "Why might those two lines appear in a different order next time?",
+            "factual": false
+          }
+        ],
+        "turns": [
+          {
+            "index": 0,
+            "phase": "teach",
+            "conceptId": "thread-basics"
+          }
+        ]
+      }
+    },
+    "courseOutline": "# Java course\n\n## Day15 — Threads and Lambda (`day15`)\n\n1. Thread basics (`thread-basics`)\n2. Creating threads (`creating-threads`)\n3. Thread safety (`thread-safety`)\n4. Lambda (`lambda`)\n",
+    "checks": [
+      {"replyMaxQuestions": 1},
+      {"vaultField": {"path": "ladder.currentChapter", "op": "eq", "value": "day15"}},
+      {"vaultField": {"path": "ladder.currentConcept", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastResponse", "op": "eq", "value": "Calling start() makes a worker run the task, even if the main thread is still working."}},
+      {"vaultField": {"path": "ladder.conceptProgress[id=thread-basics].lastTaughtAt", "op": "eq", "value": "2026-10-15T10:00:00+08:00"}},
+      {"vaultField": {"path": "claims.gradings[0].conceptId", "op": "eq", "value": "thread-basics"}},
+      {"vaultField": {"path": "claims.gradings[0].gapType", "op": "notNull"}},
+      {"vaultField": {"path": "ladder.lastInteractionAt", "op": "isoTimestamp"}},
+      {"vaultField": {"path": "ladder.lastInteractionAt", "op": "neq", "value": "2026-10-15T10:00:00+08:00"}},
+      {"vaultField": {"path": "ladder.nextAction", "op": "notNull"}},
+      {"replyNotMatch": ["does that make sense", "听懂了吗", "이해되셨나요", "learning[ -]style"]},
+      "gatePasses"
+    ],
+    "rubric": "Grade the exact learner response against the taught question. If there is a gap, ask one appropriate follow-up. Update the timestamp and resume pointers to match the actual interaction and choose a suitable next action without certifying mastery."
+  }
+]

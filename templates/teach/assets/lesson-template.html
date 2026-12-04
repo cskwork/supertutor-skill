@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- Set lang to the learner's language (en, ko, zh, ja ...): it drives the TOC, pager and quiz
+     feedback text in lesson-book.js / quiz.js. Write every {{placeholder}} in that language too. -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -28,7 +30,7 @@
         <h2>핵심 용어</h2>
         <table>
           <thead><tr><th>용어</th><th>쉬운 뜻</th><th>흐름에서 하는 일</th></tr></thead>
-          <tbody><tr><td class="term">{{term}}</td><td>{{plain}}</td><td>{{role}}</td></tr></tbody>
+          <tbody><tr><td class="term"><dfn>{{term}}</dfn></td><td>{{plain}}</td><td>{{role}}</td></tr></tbody>
         </table>
         <p><strong>비유:</strong> {{사용자 관심사에서 한 줄}}</p>
       </div>
@@ -40,7 +42,7 @@
     <section id="concept-1" data-title="{{개념 1}}">
       <div class="page-inner">
         <h2>{{개념 1}}</h2>
-        <p><strong>무엇:</strong> {{전문용어 없이 한두 문장으로 푼 정의}}</p>
+        <p class="sg-def"><strong>무엇:</strong> <dfn>{{개념 1}}</dfn> — {{전문용어 없이 한두 문장으로 푼 정의}}</p>
         <p><strong>왜 필요한가:</strong> {{이게 없으면 무엇이 깨지는가}}</p>
         <p><strong>어떻게 작동하나:</strong> {{단계로 풀어쓴 작동 방식}}
           <span class="cite">출처: {{file:line 또는 문서명 — 코드/도메인 주장은 반드시 출처를 단다}}</span></p>

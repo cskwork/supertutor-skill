@@ -82,7 +82,10 @@ where there was none. In Kalyuga et al.'s electrical-trade apprentices, integrat
 instruction beat diagram-alone early in training; later the relationship reversed and diagram-alone was
 faster and more accurate. **What helped three sessions ago can hurt now.**
 
-Therefore, probe expertise *before* you choose the support level:
+Therefore, when the learner already has evidence of prior knowledge (taught before, observed work, or
+they say so) or explicitly asks to be assessed, probe expertise *before* you choose the support level.
+For an untaught or unknown target, skip the probes: start with a full worked example (the novice
+default) and fade from the learner's first real attempts (SKILL.md entry decision):
 
 - Ask one or two quick target-concept probes: **"What would you try first?"** / "What does this problem
   reduce to?"

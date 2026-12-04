@@ -7,9 +7,10 @@
   <link rel="stylesheet" href="../assets/lesson.css">
 </head>
 <body>
-<!-- Live teaching card: ONE concept's definition + worked example, rendered to read.
-     Questions never live here. The restatement prompt, the one-gap grading, and the hint
-     ladder all stay in the terminal -- this card is the explanation, not the dialogue.
+<!-- Optional live card: a SUPPLEMENT to the explanation already given in the conversation
+     (one concept's definition + worked example). Questions never live here. The restatement
+     prompt, the one-gap grading, and the hint ladder stay in the conversation.
+     Set <html lang> to the learner's language and write the placeholders in it.
      NOT a paged book and NOT gated by lesson-gate.mjs (that gates lessons/ only). Build one
      per live concept turn as material/concept-NN.html; reuse assets/lesson.css for one look. -->
 <main class="card">
@@ -45,7 +46,7 @@
   <footer>
     <!-- keep the source line ONLY when the concept is factual:true; point at the facts.json url. -->
     <p class="cite">출처: <a href="{{URL}}">{{권위 있는 출처 — facts.json}}</a></p>
-    <p><strong>이제 터미널로:</strong> 본인 말로 다시 설명할 차례입니다. 질문 · 채점 · 힌트는 모두 터미널에서 진행합니다.</p>
+    <p><strong>이제 대화창으로:</strong> 본인 말로 다시 설명할 차례입니다. 질문, 채점, 힌트는 모두 대화에서 진행합니다.</p>
   </footer>
 </main>
 </body>

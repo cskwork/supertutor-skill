@@ -30,7 +30,7 @@ Show, then name: the example or the descent comes first, the abstract term secon
 
 ## Protocol (your slice of the role-separated loop)
 
-1. **Frame.** State the mode in one line, e.g. `FIRST-PRINCIPLES: why a beam sags; learner is Bloom-Apply / Dreyfus advanced-beginner`. Create or locate the vault `.supertutor/<topic>/` from `templates/workspace/`. No vault, no gate - make it now.
+1. **Frame.** State the mode in one line, e.g. `FIRST-PRINCIPLES: why a beam sags; placement: unmeasured` (name a Bloom/Dreyfus level only once you have observed it). Create or locate the vault `.supertutor/<topic>/` from `templates/workspace/`. No vault, no gate - make it now.
 2. **Check learning evidence.** "Continue" does not establish prior learning of the target chapter.
    Follow SKILL.md: unknown/untaught target -> LEARN and direct teaching; reliable pending work -> resume;
    explicit assessment/review/check -> conditional questioning. At most one necessary prerequisite
@@ -43,18 +43,18 @@ Show, then name: the example or the descent comes first, the abstract term secon
    HTML cards are optional supplements, never the only explanation. Ask one question on taught content
    only after this explanation. The following probing modes assume a foothold; switch to LEARN when absent:
    - FIRST-PRINCIPLES (`first-principles.md`): ask "why? / what is it made of?" down to a named law or honest "I don't know", classify each claim as physics-necessity vs inherited convention, then rebuild from confirmed truths only. Worked descent: "the machine stopped" -> "the fuse blew" -> "the pump overloaded" -> "the bearing seized" -> "no oil" -> "the strainer is clogged" - five whys reach the cause, not the symptom. Reject inherited price the same way: a battery pack is not "$600/kWh because that's the market", it is the spot cost of its nickel, cobalt, and lithium, which is far lower (Musk; James Clear 2017).
-   - FEYNMAN-DRILL (`feynman.md`): learner explains to a smart 12-year-old; you stop at the FIRST undefined term. If they say "recursion is when a function calls itself", you ask "what makes it stop?" - the missing base case is the gap, and you grade it `missing causal chain`.
+   - FEYNMAN-DRILL (`feynman.md`): learner explains to a smart 12-year-old; you stop at the FIRST undefined term. If they say "recursion is when a function calls itself", you ask "what makes it stop?" - the missing base case is the gap, and you record it as `gapType: "causal"` (missing causal chain).
    - SOCRATIC-PROBE (`socratic.md`): restate the belief, build one scenario that makes it contradict itself, let the tension (aporia) stand. Belief "heavier objects fall faster" -> "tape the heavy one to the light one: is the pair faster than the heavy one alone, or slower?" The learner feels the contradiction; you do not resolve it for them.
    - PRACTICE (`mastery-ladder.md`): isolate the highest-error subskill, give immediate binary feedback, hold difficulty in the 40-70%-correct band so the learner is stretched but not drowning.
    Always end the turn with the restatement prompt and write the three never-vague fields into `lesson-claims.json`.
-5. **Explain-back and grade - one gap at a time.** Take the restatement, name the FIRST gap by the 6-type rubric, return EXACTLY ONE Socratic question, and record `gapType` + the one `followUpQuestion`. Never dump every gap at once. The six gaps and their fix-question:
-   - missing causal chain -> "what actually causes X?"
-   - circular definition -> "explain it without using the word [term]."
-   - undefined jargon -> "what does [term] mean in plain words?"
-   - missing boundary -> "give one case where this is NOT true."
-   - missing concrete example -> "name one real instance."
-   - broken analogy -> "if the analogy holds, what happens when [you change one part]?"
-   Loop within the turn until gap-free; cap at 3 passes per concept. Worked grade: learner says "a longer beam sags more because it's longer." That is `circular definition` (length explains length). First and only question this turn: "what does the extra length change about how hard the load bends it?" - one gap, one question, nothing else.
+5. **Explain-back and grade - one gap at a time.** Take the restatement, name the FIRST gap by the 6-type rubric, return EXACTLY ONE Socratic question, and record `gapType` + the one `followUpQuestion`. Never dump every gap at once. The six gaps (`gapType` value -> label -> fix-question):
+   - `causal` -> missing causal chain -> "what actually causes X?"
+   - `circular` -> circular definition -> "explain it without using the word [term]."
+   - `jargon` -> undefined jargon -> "what does [term] mean in plain words?"
+   - `boundary` -> missing boundary -> "give one case where this is NOT true."
+   - `example` -> missing concrete example -> "name one real instance."
+   - `analogy` -> broken analogy -> "if the analogy holds, what happens when [you change one part]?"
+   Loop within the turn until gap-free; cap at 3 passes per concept. Worked grade: learner says "a longer beam sags more because it's longer." That is `gapType: "circular"` (length explains length). First and only question this turn: "what does the extra length change about how hard the load bends it?" - one gap, one question, nothing else.
 6. **Choose representation by content, never by 'style'.** Spatial -> labeled diagram; sequential -> numbered steps; causal -> cause-effect chain; quantitative -> table. NEVER say "because you're a visual learner" - the learning-styles meshing hypothesis has no supporting evidence (Pashler 2008; Willingham 2005), and the gate FAILs on that phrasing. Tag the choice with a `contentStructure` justification.
 7. **Advance inline; hand off only to certify.** In live teaching, when the learner answers cleanly without hints, advance to the next concept and fade support yourself - no hand-off. Hand the vault to `pedagogy-critic.md` only at the two boundaries: a MASTERY-CHECK certification or a LESSON-BUILD artifact. You may not write `mastered:true` and you may not run the gate on your own work.
 8. **Fix on critic findings** (only when you handed off). The critic returns `file:line` violations. Make the minimal fix - add the missing worked example, unpack the jargon, supply the restatement prompt, swap a repeated re-teach for a DIFFERENT representation. Then hand back for a re-run. Cap at 3 critique-fix cycles; if a rule still fails, report "needs human teacher review" - never soft-pass.
@@ -83,7 +83,7 @@ without `hintLevel`; log actual practice hints with `phase: "practice"`. Do not 
 
 ## WRITE
 
-`lesson-claims.json` as ONE object `{ topic, concepts[], gradings[], turns[] }` (each concept: `id`, `definition`, `jargonTerms[]`, optional `unpacked{}`, `workedExample{type,content}`, `restatementPrompt`, optional `modality{contentStructure}`, `factual`, `factRefs[]` when factual; each grading: `{conceptId, gapType, followUpQuestion}` with the short-form `gapType` enum; each turn: `{index, phase, stuckPoint, hintLevel, learnerIDK, recoveryPrompt}` where `phase` is `practice` for hint attempts or `teach` for direct explanation - a `teach` turn carries `conceptId` (an existing `concepts[]` id) and omits `hintLevel`) and `ladder-state.json` (`bloomLevel`, `dreyfusStage`, per-subskill accuracy, `zpdTarget`, `masteredConcepts[]` each carrying `novelTransfers[{passed,unprompted}]` + `representationId` + optional `reteachHistory[]`, and `reviewSchedule[{conceptId,due}]`) in the vault. Match `templates/workspace/*.example.json` and `workspace.md` so the gate can read them. Seed empty
+`lesson-claims.json` as ONE object `{ topic, concepts[], gradings[], turns[] }` (each concept: `id`, `definition`, `jargonTerms[]`, `unpacked{}` with a plain-language entry for every jargon term, `workedExample{type,content}`, `restatementPrompt`, optional `modality{contentStructure}`, `factual`, `factRefs[]` when factual; each grading: `{conceptId, gapType, followUpQuestion}` with the short-form `gapType` enum; each turn: `{index, phase, stuckPoint, hintLevel, learnerIDK, recoveryPrompt}` where `phase` is `practice` for hint attempts or `teach` for direct explanation - a `teach` turn carries `conceptId` (an existing `concepts[]` id) and omits `hintLevel`) and `ladder-state.json` (`bloomLevel`, `dreyfusStage`, per-subskill accuracy, `zpdTarget`, `masteredConcepts[]` each carrying `novelTransfers[{passed,unprompted}]` + `representationId` + optional `reteachHistory[]`, and `reviewSchedule[{conceptId,interval,dueAt}]` with `dueAt` an ISO timestamp with timezone) in the vault. Match `templates/workspace/*.example.json` and `workspace.md` so the gate can read them. Seed empty
 progress, never copy the demonstration learner's achievements. After each interaction update
 `currentChapter`, `currentConcept`, `lastInteractionAt`, `nextAction` and the concept's `status`,
 `lastTaughtAt`, `lastResponse`, `nextAction`. Append actual teaching/response events; grade only received

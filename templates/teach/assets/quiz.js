@@ -18,6 +18,15 @@
 (function () {
   "use strict";
 
+  // Feedback chrome follows <html lang>; English when the language has no entry.
+  var UI = {
+    en: { right: "Correct. ", retry: "Try again. ", pick: "Pick another option." },
+    ko: { right: "맞아요. ", retry: "다시. ", pick: "다시 골라보세요." },
+    zh: { right: "答对了。", retry: "再试一次。", pick: "请再选一次。" },
+    ja: { right: "正解です。", retry: "もう一度。", pick: "別の選択肢を選んでください。" }
+  };
+  var ui = UI[(document.documentElement.lang || "en").toLowerCase().split("-")[0]] || UI.en;
+
   function shuffle(arr) {
     // Fisher-Yates; seeded by current option count + index so it varies per block.
     for (var i = arr.length - 1; i > 0; i--) {
@@ -68,7 +77,7 @@
           btn.classList.add("is-correct");
           feedback.hidden = false;
           feedback.className = "sg-feedback ok";
-          feedback.textContent = "맞아요. " + (quiz.dataset.explain || "");
+          feedback.textContent = ui.right + (quiz.dataset.explain || "");
           group.querySelectorAll(".sg-option").forEach(function (b) { b.disabled = true; });
           if (!answered) { solved++; updateScore(); }
           answered = true;
@@ -78,8 +87,8 @@
           feedback.hidden = false;
           feedback.className = "sg-feedback bad";
           feedback.textContent = btn.dataset.hint
-            ? "다시. " + btn.dataset.hint
-            : "다시 골라보세요.";
+            ? ui.retry + btn.dataset.hint
+            : ui.pick;
         }
       });
 

@@ -46,7 +46,10 @@ when the goal is durable mastery:
 | long term / months+ | ~1 day | ~1 week | ~1 month |
 
 Adapt, do not freeze it: a clean unprompted pass expands the next gap; a miss contracts it back to the
-next session. Write the resulting due-dates into `reviewSchedule` so the next session knows what is owed.
+next session. Write the resulting due-dates into `reviewSchedule` as `{conceptId, interval, dueAt}` with `dueAt` an ISO
+timestamp with timezone (now + interval) so the next session can tell due from not-yet-due
+(`workspace.md`). At the start of a returning session, review only entries whose `dueAt` has passed;
+legacy entries with only `due` (no `dueAt`) count as due now and get a `dueAt` after that review.
 
 Hard limit: do not stretch the gap so far that the learner can retrieve nothing. Some encoding must
 remain accessible for the retrieval effort to build on - a session that returns only blank stares is
@@ -127,7 +130,8 @@ Review is not just rehearsal; it is fresh evidence about the ladder. After each 
 (append, never silently overwrite a prior entry - `workspace.md`):
 
 1. Record the outcome and refresh the subskill's accuracy in `ladder-state.json` `subskills`.
-2. On a clean unprompted pass, expand that concept's `reviewSchedule` interval to the next rung.
+2. On a clean unprompted pass, expand that concept's `reviewSchedule` interval to the next rung and set a
+   new `dueAt` from now.
 3. On a failed spaced retrieval of a `masteredConcepts[]` entry, **demote it**: remove it from
    `masteredConcepts`, lower its accuracy and Bloom/Dreyfus placement to match what they actually
    showed, reset its interval to next-session, and re-enter the teach loop at step 4-5
