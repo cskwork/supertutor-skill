@@ -139,7 +139,7 @@ verbatim into the report; do not paraphrase or soften them.
 |---|---|---|
 | 1 | never-vague | every concept has a jargon-free `definition`, a concrete `workedExample` (not empty, not analogy-only, not a restated definition), and a `restatementPrompt` (`lesson-claims.json`) |
 | 2 | structure | each graded restatement carries one `gapType` from the 6-type enum and exactly one follow-up question - no multi-question dumps, no ungraded restatements (`lesson-claims.json`) |
-| 3 | hint-ladder | no bottom-out before a recorded point + teach; every bottom-out has a recovery prompt; every "I don't know" drops a level (`ladder-state.json`) |
+| 3 | hint-ladder | no bottom-out before a recorded point + teach; every bottom-out has a recovery prompt; an "I don't know" on the same stuck point is followed by a lower practice hint or a `phase:"teach"` event, never a same-level hint (`lesson-claims.json` `turns[]`) |
 | 4 | modality-not-style | no style-matching language ("because you're a visual learner"); the chosen modality carries a `contentStructure` justification (`lesson-claims.json`) |
 | 5 | mastery | `mastered:true` requires >= 2 novel transfers `passed:true` and `unprompted:true`; a re-teach uses a different representation id than the one that failed (`ladder-state.json`) |
 | 6 | integrity | every `factual:true` claim resolves to a `facts.json` source with a non-empty url; FAIL on any unsourced fact, fabricated citation, or unmarked placeholder |

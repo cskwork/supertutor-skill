@@ -10,8 +10,8 @@ You read and write one control file here: `ladder-state.json` in the vault (`ref
 
 ## The state you maintain per learner+topic
 
-Every field below lives in `ladder-state.json`. Diagnose writes it; every turn updates it; the gate's
-MASTERY and HINT-LADDER sub-gates read it.
+Every field below lives in `ladder-state.json`. Observed work or conditional placement fills it (unmeasured
+levels stay `null`); every turn updates it; the gate's MASTERY sub-gate and progress checks read it.
 
 - `bloomLevel` - the highest cognitive operation the learner performs unaided (Remember .. Create).
 - `dreyfusStage` - their relationship to the rules (novice .. expert/master).

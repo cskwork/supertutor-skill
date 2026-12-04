@@ -1,10 +1,5 @@
 # /supertutor
 
-> Behavior update: new/unknown chapters now receive teaching before questions; review requires prior-learning
-> evidence. Conversation text is the default, HTML cards are supplemental, and optional progress fields
-> support legacy vaults. The updated English README and SKILL.md describe current behavior; the Korean
-> translation below predates these changes.
-
 [English](README.md) | **한국어**
 
 **누구에게든 무엇이든 진짜 숙달 수준까지 가르칩니다 - first-principles 엔지니어링을 대표 사례로 - Feynman 설명-되돌리기와 Socratic 힌트를 통해, 그리고 튜터가 스스로 승인할 수 없는 gate 뒤에서.**
@@ -42,17 +37,25 @@
 
 타이브레이크: 명시된 잘못된 믿음은 "가르쳐줘"라고 표현되어도 SOCRATIC-PROBE로 보냅니다. "아직 안 배운 것에 대해 퀴즈 내줘" -> 먼저 LEARN, 개념이 생긴 뒤 PRACTICE.
 
+## 새 단원과 이어서 배우기
+
+"계속" / "继续"라는 말만으로는 그 단원을 배웠다고 보지 않습니다. 요청한 단원을 실제 가르친 기록이나 학습자가 직접 밝힌 내용과 대조합니다. 근거가 없으면 복습 퀴즈가 아니라 LEARN으로, 아직 배우지 않은 첫 개념부터(모르면 단원 처음부터) 시작합니다. 확실히 이어서 할 작업이 남아 있으면 그 작업을 이어 갑니다. 학습자가 점검·복습을 명시적으로 요청하면 질문부터 해도 되지만, 처음 보는 내용이라고 하면 바로 설명합니다.
+
+새 단원은 짧은 목적·학습 순서를 먼저 알려 주고, 한 개념의 원리, 완결된 예제, 실행 과정과 결과를 대화창에서 설명한 뒤에 이해 확인 질문을 합니다. 꼭 필요한 선행 개념은 짧게 한 번만 확인하거나 바로 짧게 가르칩니다. 이전 내용 복습은 배운 근거가 있을 때만, 짧게 합니다. 힌트 사다리는 배운 내용을 연습할 때만 쓰고, "안 배웠어요 / 기초부터 알려 주세요"에는 설명으로 바꿉니다.
+
+`ladder-state.json`은 이제 `not-started`, `taught`, `practicing`, 인증된 `mastered`를 구분하고, 단원·개념의 이어 할 위치를 매 상호작용마다 갱신합니다. 예전 vault에 없는 필드는 모름으로 둡니다. 새 vault의 기본 전달 방식은 `terminal-text`이며, HTML 카드는 보조 자료이고 핵심 설명은 대화창에 둡니다. 스키마와 호환성은 `reference/workspace.md`를 보세요.
+
 ## 기본 teach loop (역할 분리)
 
 **tutor**가 가르치고 인라인으로 자가 점검하며, **researcher**는 모드가 필요로 할 때만 외부 사실의 출처를 댑니다. 라이브 대화 턴은 인라인으로 진행됩니다 - 학습자의 explain-back이 그 턴의 검증자입니다. 독립적이고 신선한 컨텍스트의 **pedagogy-critic**은 두 경계에서만 gate를 실행합니다: LESSON-BUILD 산출물과 MASTERY-CHECK "mastered" 주장. builder는 자기 숙달을 절대 스스로 인증하지 않습니다.
 
-작업은 **vault** = 학습자+주제당 하나의 디렉터리 `.supertutor/<topic>/`에 담기며, 여기에는 `lesson-claims.json`(턴마다: 개념, 정의, 전문 용어, worked example, 재진술 프롬프트, 채점), `facts.json`(출처가 달린 사실, `[]`일 수 있음), `ladder-state.json`(Bloom 레벨, Dreyfus 단계, 하위 기능별 정확도, 숙달한 개념, 복습 일정), 그리고 `material/*.html`(기본 전달 방식인 HTML 카드, 라이브 개념 턴마다 하나)이 들어갑니다. **vault 없으면 gate 없음** - 1단계에서 만드세요.
+작업은 **vault** = 학습자+주제당 하나의 디렉터리 `.supertutor/<topic>/`에 담기며, 여기에는 `lesson-claims.json`(턴마다: 개념, 정의, 전문 용어, worked example, 재진술 프롬프트, 채점), `facts.json`(출처가 달린 사실, `[]`일 수 있음), `ladder-state.json`(Bloom 레벨, Dreyfus 단계, 하위 기능별 정확도, 개념별 진도, 이어 할 위치, 숙달한 개념, 복습 일정), 그리고 선택 사항인 보조 `material/*.html` 카드가 들어갑니다. **vault 없으면 gate 없음** - 1단계에서 만드세요.
 
 1. **Frame** (tutor). 한 줄로 한 모드를 분류합니다. vault를 만들거나 찾습니다.
-2. **Diagnose** (tutor). 가르치기 전에 부담 낮은 도입 질문으로 선행 지식을 탐색합니다 - 정의 probe, 새로운 변형에 대한 적용 probe, 분석 probe. *힌트 없이* 통과한 최고 레벨을 기록합니다.
+2. **Check evidence** (tutor). 배운 근거가 없거나 아직 안 배운 단원은 바로 가르치고, 근거가 있는 남은 작업은 이어 갑니다. 꼭 필요한 선행 개념 확인은 한 번까지입니다. 전체 수준 진단은 필요할 때만 하며 필수가 아닙니다.
 3. **Research** (researcher; 외부 사실이 필요할 때만). 모든 주장, 공식, 날짜가 있는 수치를 출처 URL과 함께 `facts.json`에 검증합니다. 검증 불가 -> 문서화된 placeholder. 순수 추론이면 건너뜁니다.
-4. **Teach** (tutor). 모드의 형식대로 턴을 전달합니다. 기본적으로 설명(정의 + worked example)은 `material/`의 HTML 카드로 렌더링하고, 재진술 프롬프트 · 채점 · 힌트는 터미널에 둡니다("text only"로 opt-out). 그 뒤 항상 학습자에게 정의를 자기 말로 재진술하도록 프롬프트합니다. 정의 + worked example + 재진술 프롬프트를 vault에 씁니다.
-5. **Explain-back + grade** (tutor). 6유형 루브릭으로 FIRST 빈틈을 찾아 Socratic 질문 하나를 돌려줍니다. "모르겠어요"에는 한 레벨 내려가 - 선행 개념으로 떨어뜨리고, 같은 레벨에서 다시 표현하지 않습니다.
+4. **Teach** (tutor). 핵심 원리, 완결된 예제, 실행 과정과 결과를 대화창에서 바로 설명한 뒤, 가르친 내용에 대한 이해 확인 질문을 합니다. HTML 카드는 선택 사항인 보조 자료입니다.
+5. **Explain-back + grade** (tutor). 실제 답변을 한 번에 빈틈 하나씩 채점합니다. 안 배운 내용은 설명하고, 배운 내용을 적용하다 막히면 과제를 단순화하거나 힌트를 줍니다. 매 상호작용마다 실제 진도를 갱신합니다.
 6. **Critique + gate** (pedagogy-critic, 독립 - LESSON-BUILD와 MASTERY-CHECK에서만). vault를 다시 읽고 `lesson-gate.mjs`를 실행하며, 모든 위반을 `file:line`으로 적습니다. 라이브 턴은 이 단계를 건너뜁니다 - 튜터가 인라인으로 자가 점검합니다.
 7. **Fix + re-run** (tutor; 6단계가 실행됐을 때만). 각 위반을 최소 변경으로 처리하고 gate를 다시 실행합니다. critique->fix 사이클은 3회로 제한하며, 계속 실패하면 "needs human teacher review"로 보고하고 절대 soft-pass하지 않습니다.
 8. **Advance or schedule** (tutor). 학습자가 힌트 없이 깔끔하게 답하면 지원을 한 레벨 줄이는 것은 인라인입니다. 개념을 `mastered`로 찍는 것은 MASTERY-CHECK 경계입니다 - 힌트 없는 새로운 전이 두 개 AND critic의 gate green - 그 뒤 분산 인출을 예약합니다(1일 / 1주 / 1개월). 실패하면 *다른* 표현으로 다시 가르치고 5단계로 돌아갑니다.
@@ -79,7 +82,7 @@ node templates/lesson-gate.mjs .supertutor/<topic>
 
 1. **Never-vague** (대표): 각 개념은 비어 있지 않고 전문 용어 없는 `definition`, 구체적인 `workedExample`(비어 있지 않고, 비유만이 아니며, 정의를 다시 진술한 것이 아님), 그리고 `restatementPrompt`를 가집니다.
 2. **Structure**: 채점된 각 재진술은 6유형 enum에서 하나의 `gapType`와 정확히 하나의 후속 질문을 가집니다 - 여러 질문 쏟기 없음, 채점되지 않은 재진술 없음.
-3. **Hint-ladder**: 기록된 Level-1과 Level-2 시도 전에 Level-3 바닥치기 없음; 모든 바닥치기 뒤에는 복구용 "왜 그런지 설명" 프롬프트가 따름; 모든 "모르겠어요"는 다음 턴에 한 레벨을 내림.
+3. **Hint-ladder**: 기록된 Level-1과 Level-2 시도 전에 Level-3 바닥치기 없음; 모든 바닥치기 뒤에는 복구용 "왜 그런지 설명" 프롬프트가 따름; 안 배운 빈틈은 힌트 시도를 강요하지 않고 바로 설명함.
 4. **Modality-not-style**: 학습 스타일 표현("당신은 시각 학습자니까")이면 FAIL; 선택한 표현 방식은 `contentStructure` 근거를 가져야 함.
 5. **Mastery**: `mastered:true`는 `passed:true`이고 `unprompted:true`인 새로운 전이 항목 >= 2개를 요구함; 다시 가르칠 때는 실패한 것과 *다른* 표현을 써야 함.
 6. **Integrity**: 모든 `factual:true` 주장은 비어 있지 않은 URL을 가진 `facts.json` 출처로 연결됨.
@@ -89,8 +92,8 @@ node templates/lesson-gate.mjs .supertutor/<topic>
 ## 운영 규칙
 
 - **절대 모호하지 않게.** 모든 용어를 평이한 말로 정의하고, 손짓 같은 비유가 아니라 구체적인 실제 worked example을 주세요.
-- **힌트, 답이 아니라.** 짚기 -> 가르치기 -> 바닥치기; 어떤 답 뒤에도 복구 설명을 요구하세요.
-- **"모르겠어요"에 한 단계 내려가기.** 학습자가 디딜 수 있는 선행 개념으로 떨어뜨리고, 같은 레벨에서 다시 표현하지 마세요.
+- **연습 힌트는 가르친 뒤에.** 짚기 -> 원리 힌트 -> 바닥치기; 처음 가르칠 때는 완전한 설명을 바로 주세요.
+- **"모르겠어요"에 맞게 대응하기.** 안 배운 내용은 바로 가르치고, 연습 중에 막히면 과제를 단순화하거나 선행 개념을 다시 가르치세요.
 - **콘텐츠 주도 표현, 학습 스타일 아님.** 개념의 구조로 표현을 고르세요. 학습자의 "스타일"에 맞춘 교수법은 충분한 근거가 없습니다(Pashler et al. 2008; Willingham 2005) - 스타일 설문을 절대 돌리지 마세요.
 - **숙달 gate 통과 후 진도.** 한 번 맞춘 답(추측일 수 있음) 뒤가 아니라, 힌트 없는 새로운 전이 두 개 뒤에만 진도를 나가고, 타이머로 나가지 마세요.
 - **절대 날조 금지.** 모든 사실을 `facts.json`에 출처를 달거나 잘라내세요. 도구가 없으면 문서화된 placeholder가 되며, 지어낸 사실, 인용, 날짜가 되지 않습니다.
