@@ -9,7 +9,7 @@ import path from "node:path";
 const RESERVED = ["anthropic", "claude"];
 const NAME_RE = /^[a-z0-9-]+$/;
 const COMBINED_CAP = 1536; // description + when_to_use truncation cap in the skill listing
-const BODY_WARN = 20000;   // ~5k tokens; the body should stay small (progressive disclosure)
+const BODY_WARN = 14000;   // ~3.5k tokens; the router stays small, detail lives in reference/ (progressive disclosure)
 
 function fail(msg) { console.error(`FAIL: ${msg}`); process.exitCode = 1; }
 function warn(msg) { console.error(`WARN: ${msg}`); }
@@ -86,7 +86,7 @@ function main() {
   if (!desc.trim()) fail("description is empty (it is the entire discovery mechanism)");
   const combined = desc.length + (fm.when_to_use ? fm.when_to_use.length : 0);
   if (combined > COMBINED_CAP) fail(`description + when_to_use = ${combined} chars > ${COMBINED_CAP} cap`);
-  if (body.length > BODY_WARN) warn(`body ${body.length} chars (>~5k tokens); push reference to bundled files`);
+  if (body.length > BODY_WARN) warn(`body ${body.length} chars (> ${BODY_WARN}, ~3.5k tokens); push reference to bundled files`);
 
   if (!process.exitCode) {
     console.log(`OK: ${file} (name="${fm.name || path.basename(path.resolve(dir))}", combined desc ${combined}/${COMBINED_CAP}, body ${body.length} chars)`);

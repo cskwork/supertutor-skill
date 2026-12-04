@@ -8,7 +8,7 @@ example + own-words restatement still ship every turn).
 
 The gate's **modality-not-style** sub-gate enforces this file: any style-matching phrase fails, and
 every chosen representation must carry a `contentStructure` tag from the enum
-`spatial | sequential | causal | quantitative | phonological`.
+`spatial | sequential | causal | quantitative | phonological | verbal`.
 
 ## The rule, stated as law
 
@@ -48,6 +48,7 @@ Before drafting any explanation, name the concept's inherent structure, then pic
 | Causal - one thing forces another (a feedback loop, a market mechanism, a biological cascade) | `causal` | Cause-effect chain A -> B -> C, each link explained in one sentence | "Higher rates -> borrowing costs rise -> firms invest less -> hiring slows." |
 | Quantitative - magnitudes being compared (trade-offs, growth, distributions) | `quantitative` | Table or graph with labeled axes and a one-sentence reading | State the takeaway the numbers show, not just the numbers. |
 | Phonological / rhythmic - sound or pattern (pronunciation, meter, a chord progression) | `phonological` | Audio example plus phonetic/notational transcription | Give the transcription so the pattern is inspectable, not only heard. |
+| Verbal / definitional - meaning carried by words and distinctions (a legal term, a grammar rule, two near-synonyms) | `verbal` | Plain-language definition plus contrasting example sentences | "'Affect' is the action, 'effect' is the result: the rain affected the game; the effect was a delay." |
 
 Mismatch is the cost to avoid: explaining a spatial concept in words alone forces the learner to
 *build* the picture from text, burning working-memory capacity (~4 items) that should go to the

@@ -18,7 +18,8 @@ levels stay `null`); every turn updates it; the gate's MASTERY sub-gate and prog
 - `subskills` - a map of `{name: accuracy}`, the rolling correct-rate of each drillable piece.
 - `zpdTarget` - the one subskill you are currently training (the one in the 40-70% band).
 - `masteredConcepts` - concepts that cleared the gate; only set after two clean transfers.
-- `reviewSchedule` - spaced-retrieval dates (1 day / 1 week / 1 month); see `review.md`.
+- `reviewSchedule` - spaced-retrieval `{conceptId, interval, dueAt}` entries (1 day / 1 week / 1 month,
+  `dueAt` an ISO timestamp); see `review.md`.
 
 ## Placement: optional probes for established knowledge or requested assessment
 

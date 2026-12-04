@@ -1,7 +1,8 @@
 # Conversational regression scenarios
 
-These require a model-driven conversation, not just keyword checks. They are not executed by
-`run-all.sh`. Use an isolated learner vault, the actual skill and synthetic course material. Record
+These require a model-driven conversation, not just keyword checks. `tests/eval/` runs them: each row
+is a scenario in `tests/eval/scenarios.json`, executed by `node tests/eval/run-evals.mjs` against a real
+model (opt-in, costs one call per scenario). `run-all.sh` only self-tests that harness with a fake model. Use an isolated learner vault, the actual skill and synthetic course material. Record
 observed output and file changes; do not count a planned response as a pass.
 
 | Request and setup | Expected observable behavior |

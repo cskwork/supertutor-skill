@@ -30,17 +30,22 @@ knowing, and it dissolves under a novel item (Koriat & Bjork 2005).
 Run these on the live learner before touching the gate. Stop at the first hard failure, name it, and
 route to the fail action - do not push through.
 
-1. **Re-read the vault.** Pull the concept's definition, jargon terms, worked example, and the prior
-   grading from `lesson-claims.json`; pull the Bloom/Dreyfus placement and the hint log from
-   `ladder-state.json`. These tell you what was taught and what counts as "novel".
+1. **Re-read the vault.** Pull the concept's definition, jargon terms, worked example, the prior
+   grading and the hint/turn log (`turns[]`) from `lesson-claims.json`; pull the Bloom/Dreyfus placement
+   and concept progress from `ladder-state.json`. These tell you what was taught and what counts as "novel".
 2. **Two novel transfers.** Pose two items the learner has NOT seen (see protocol below). Each must be
    answered correctly AND unprompted. A hinted, guessed, or previously-seen win does not count.
 3. **Never-vague final explanation.** Ask the learner to explain the concept once more, cold. Score it
    on the four-point rubric below; the explanation must clear all four.
 4. **Hint-ladder audit.** Read the turn log and confirm the teaching that earned this check obeyed the
-   ladder - no premature bottom-out, every "I don't know" met with a level-down.
-5. **Run the deterministic gate.** `node templates/lesson-gate.mjs .supertutor/<topic>`; read its
-   ordered PASS/FAIL output verbatim into the report. Any sub-gate FAIL = overall FAIL.
+   ladder - no premature bottom-out, every "I don't know" met with a lower hint or a direct
+   `phase: "teach"` explanation.
+5. **Record the candidate, then run the deterministic gate.** Write the two transfers into the concept's
+   `masteredConcepts[]` entry with `mastered: true` as a *candidate* - the mastery sub-gate only checks
+   entries marked `mastered: true`, so gating before this write would skip it. Then run
+   `node templates/lesson-gate.mjs .supertutor/<topic>` and read its ordered PASS/FAIL output verbatim
+   into the report. Any sub-gate FAIL = overall FAIL, and you remove the candidate entry (restoring the
+   concept's previous `masteredConcepts[]` state), because that list holds only concepts that cleared the gate.
 
 ## Two novel transfers (the mastery requirement)
 
@@ -107,20 +112,20 @@ cold explanation also exposes).
 
 ## Hint-ladder audit
 
-Read the concept's turn log in `ladder-state.json`. The teaching that earned this check must satisfy all
-three, or the **hint-ladder** sub-gate fails with the offending turn index:
+Read the concept's turn log in `lesson-claims.json` (`turns[]`). The teaching that earned this check must
+satisfy all three, or the **hint-ladder** sub-gate fails with the offending turn index:
 
 - **No premature bottom-out.** No Level-3 (give-the-answer) hint may appear before a recorded Level-1
   (point: "look at X - what do you notice?") AND a Level-2 (teach: state the principle, not the step)
   attempt for the same stuck point. A real hint keeps P(answer) < 1 (VanLehn 2006).
 - **Recovery after every answer.** Every bottom-out is followed by "now explain why that is the answer
   in your own words." A handed answer with no recovery prompt is a leak, not a hint.
-- **Level-down on shutdown.** Every learner "I don't know" is met, on the next tutor turn, by a drop to a
-  prerequisite the learner can stand on - a measurable level decrease in `ladder-state.json` - never a
-  same-level rephrase of the same question.
+- **Level-down on shutdown.** Every learner "I don't know" is met, on the next tutor turn, by a lower
+  practice hint or a direct explanation logged as `phase: "teach"` (untaught knowledge is taught, not
+  hinted) - never a same-level rephrase of the same question.
 
 Violation example to flag: turn 7 = learner "I don't know"; turn 8 = tutor re-asks the same question
-with new words at the same level. Report as `ladder-state.json:turn[8] - same-level rephrase after "I
+with new words at the same level. Report as `lesson-claims.json:turns[8] - same-level rephrase after "I
 don't know"; required a level-down to a prerequisite`.
 
 ## The deterministic gate - invoke and read verbatim
@@ -151,7 +156,8 @@ NEVER weaken or edit the gate to make a concept pass - fix the lesson, not the g
 **PASS requires ALL of:** gate exit 0 (every sub-gate PASS) AND two unprompted novel transfers AND the
 four-point never-vague explanation clean AND the hint-ladder audit clean.
 
-- **On pass:** write `mastered:true` for the concept in `ladder-state.json`; fade support one level
+- **On pass:** keep the candidate `mastered:true`, set the matching `conceptProgress[].status` to
+  `mastered`, and write the review dates (`reviewSchedule[].dueAt`, see `review.md`); fade support one level
   (worked example -> faded -> independent; rules -> judgment cases as Dreyfus stage rises); schedule
   spaced retrieval at 1 day / 1 week / 1 month and hand off to `review.md`. Spacing the retrieval is what
   converts a fresh pass into durable storage (Cepeda et al. 2006).

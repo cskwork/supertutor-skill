@@ -17,7 +17,7 @@ the `lesson-gate.mjs` never-vague sub-gate fails (`file:line`).
 | Field (vault key) | What it is | Fails if |
 |---|---|---|
 | `workedExample` | one concrete, REAL solved instance with numbers/objects/steps | empty, or an analogy only, or a restated definition |
-| `definition` | the term in plain language, zero unexplained jargon | circular, or uses a term it does not also unpack |
+| `definition` | the term in plain language, zero unexplained jargon | circular, or a `jargonTerms` entry has no plain-language `unpacked` entry |
 | `restatementPrompt` | a prompt that makes the learner re-explain it in their own words | absent, or a yes/no recognition check |
 
 A worked example is a solved case, not a comparison. "Friction is like a brake" is an analogy, not a
@@ -73,14 +73,16 @@ Socratic question targeting it. Never dump every gap at once - that overwhelms a
 the `gapType` and the single `followUpQuestion` in `lesson-claims.json` (the structure sub-gate fails on
 multi-question dumps or ungraded restatements).
 
-| gapType | Symptom | The one fix-question |
-|---|---|---|
-| missing causal chain | states what, not why/how | "What causes X to happen?" |
-| circular definition | defines a word with itself | "Explain it without using the word [term]." |
-| undefined jargon | swaps a term for another term | "What does [term] mean in plain language?" |
-| missing boundary | cannot say where it stops applying | "Give one case where this is NOT true." |
-| missing concrete example | abstract only | "Give one real instance of this." |
-| broken analogy | analogy fails a novel case | "If your analogy holds, what happens when [modified scenario]?" |
+| `gapType` (write this) | Label | Symptom | The one fix-question |
+|---|---|---|---|
+| `causal` | missing causal chain | states what, not why/how | "What causes X to happen?" |
+| `circular` | circular definition | defines a word with itself | "Explain it without using the word [term]." |
+| `jargon` | undefined jargon | swaps a term for another term | "What does [term] mean in plain language?" |
+| `boundary` | missing boundary | cannot say where it stops applying | "Give one case where this is NOT true." |
+| `example` | missing concrete example | abstract only | "Give one real instance of this." |
+| `analogy` | broken analogy | analogy fails a novel case | "If your analogy holds, what happens when [modified scenario]?" |
+
+A gap-free restatement records `gapType: "none"`.
 
 Acknowledge each fix before the next ("Good - now the causal link is clear"). Loop within the turn until
 gap-free; cap at 3 passes per concept. The deep protocol lives in `feynman.md`.

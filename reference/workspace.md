@@ -38,7 +38,12 @@ are personal learning data and are git-ignored; only the `templates/` seed is co
 
 Who writes what: the **tutor** writes `lesson-claims.json` and updates `ladder-state.json` every turn;
 the **researcher** writes `facts.json` only when a mode needs external facts; the **pedagogy-critic**
-only reads - it never edits a claim, it writes violations back as `file:line`.
+never edits a claim or a fact - it writes violations to `gate-report.md` as `file:line`, and at a
+MASTERY-CHECK it alone certifies: it writes the concept's `masteredConcepts[]` entry
+(`novelTransfers`/`mastered`), sets the matching `conceptProgress[].status` to `mastered`, and writes
+the first `reviewSchedule` entries. Everything after certification stays with the tutor: rescheduling
+reviews, demoting a concept after a failed review (`review.md`), and the review dates of a LESSON-BUILD
+artifact (`lessons.md`). The tutor never sets `mastered: true`.
 
 ## Delivery: conversation first, optional HTML cards
 
@@ -92,10 +97,11 @@ interactions. Do not fabricate a grading for a prompt awaiting an answer. Schema
 - `definition` - plain language, jargon-free, at least four ordinary words (a one-word restatement of the
   `id` FAILs as circular). The never-vague sub-gate FAILs a definition that uses a listed `jargonTerms`
   value it cannot also find unpacked.
-- `jargonTerms` - every term here MUST be unpacked, either inline in `definition` OR in the `unpacked` map
-  (below). An unpacked-nowhere term FAILs never-vague as undefined jargon.
-- `unpacked` - optional `{ "<jargonTerm>": "<plain gloss>" }` map; the second accepted way (besides inline
-  glossing) to satisfy the undefined-jargon check. Use it when a gloss would clutter the definition prose.
+- `jargonTerms` - every term here MUST have its own entry in the `unpacked` map (below). Repeating the
+  term inside `definition` is not unpacking it; a term without a plain gloss FAILs never-vague as
+  undefined jargon.
+- `unpacked` - `{ "<jargonTerm>": "<plain gloss>" }`, one entry per `jargonTerms` value, written in
+  plain words and not just the term again. Required whenever `jargonTerms` is non-empty.
 - `workedExample.type` - any concrete-instance label (`worked`, `solved`, `case`...). The single rejected
   value is `analogy`: an analogy is a candidate, not a worked example. Keep analogies in a separate optional
   `analogy` field; they never satisfy this requirement.
@@ -226,8 +232,8 @@ A single OBJECT: the learner's current placement plus the mastery and review rec
     }
   ],
   "reviewSchedule": [
-    { "conceptId": "bending-stress", "due": "1d" },
-    { "conceptId": "bending-stress", "due": "1w" }
+    { "conceptId": "bending-stress", "interval": "1d", "dueAt": "2026-12-05T10:00:00+09:00" },
+    { "conceptId": "bending-stress", "interval": "1w", "dueAt": "2026-12-11T10:00:00+09:00" }
   ]
 }
 ```
@@ -248,8 +254,11 @@ Field rules:
     `passed:true` AND `unprompted:true` before `mastered:true` is allowed.
   - `reteachHistory` - optional `[ { "representationId": "..." } ]`; a re-teach after failure must use a
     DIFFERENT `representationId` than the one that failed, or the mastery sub-gate FAILs.
-- `reviewSchedule` - `[ { "conceptId", "due" } ]` retrieval due-markers at `1d` / `1w` / `1m`, consumed by
-  `review.md`.
+- `reviewSchedule` - `[ { "conceptId", "interval", "dueAt" } ]`, consumed by `review.md`. `interval` is the
+  rung (`1d` / `1w` / `1m`); `dueAt` is the absolute due time, an ISO timestamp with timezone computed
+  from the moment the review was scheduled (certification or last review). A returning session compares
+  `dueAt` with the current time: past = due, future = not yet. Legacy entries with only `due: "1d"` stay
+  valid but carry no anchor, so treat them as due now and rewrite them with `dueAt` after that review.
 
 ## Concept progress and resume pointers
 

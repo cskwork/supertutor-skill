@@ -107,8 +107,8 @@ limit understands the formula; one who cannot has memorised it.
 
 End the lesson with a dated retrieval schedule, not a "review the above" note. Spacing across sessions
 beats massed study (Cepeda et al. 2006); the questions must be **retrieval** (recall from memory), never
-re-reading (Roediger & Karpicke 2006). Write the dates into `ladder-state.json.reviewSchedule` so
-`review.md` can drive the returning session.
+re-reading (Roediger & Karpicke 2006). Write the dates into `ladder-state.json.reviewSchedule` as
+`{conceptId, interval, dueAt}` (ISO timestamp with timezone) so `review.md` can drive the returning session.
 
 | When | Format | Example question for the beam lesson |
 |---|---|---|

@@ -140,8 +140,8 @@ If they cannot drop the word, they know the label, not the thing. Then work back
 actually happening at the most concrete level you can describe - what objects are there, what acts on them,
 what changes over time?" Repeat until they are describing a mechanism, not naming a category. The mechanism
 transfers to new problems; the label does not. Watch for jargon-for-jargon swaps ("momentum" -> "inertia of
-motion") - that is the same gap renamed, not closed. Per `feynman.md`, this is the `circular-definition` and
-`undefined-jargon` gap from the 6-type rubric; return exactly one question, then re-test.
+motion") - that is the same gap renamed, not closed. Per `feynman.md`, this is the `circular` and `jargon` gap
+(circular definition, undefined jargon) from the 6-type rubric; return exactly one question, then re-test.
 
 ## Phase 2 - Ascend: rebuild from confirmed truths
 
@@ -213,10 +213,10 @@ Write every turn into the vault (`reference/workspace.md`); no vault, no gate. F
   `workedExample` is a real descent chain or a real reconstruction (the beam, the Five Whys, the Carnot
   derivation), never an analogy-only and never a restated definition; the `restatementPrompt` makes the
   learner re-explain the mechanism in their own words. Missing any one fails the **never-vague** sub-gate.
-- `grading` carries one `gapType` from the 6-type enum and exactly one follow-up question (**structure**
-  sub-gate). Content here is causal, so set the modality `contentStructure` to `causal` (cause-effect
+- each `gradings[]` entry carries `conceptId`, one `gapType` from the 6-type enum (`causal` here, most
+  often) and exactly one follow-up question (**structure** sub-gate). Content here is causal, so set the modality `contentStructure` to `causal` (cause-effect
   chain), never a learner-style label (**modality-not-style** sub-gate).
-- `ladder-state.json` - record placement (e.g. Bloom-Apply / Dreyfus advanced-beginner) and require two
+- `ladder-state.json` - record placement only when observed (otherwise leave it `null`) and require two
   novel-transfer items, passed unprompted, before `mastered:true` (**mastery** sub-gate). A natural transfer
   pair: "decompose a system you have not seen (a drug tablet, a smartphone) and tell me which costs are
   physics and which are convention."
@@ -226,13 +226,13 @@ Write every turn into the vault (`reference/workspace.md`); no vault, no gate. F
 
 ## Done
 
-- Mode stated in one line, learner placed on the Bloom/Dreyfus ladder.
+- Mode stated in one line; Bloom/Dreyfus placement recorded only if observed, otherwise left unmeasured.
 - Descent reached a named law or an honest, recorded gap - not a category word.
 - Every fixed-seeming claim classified physics-necessity vs inherited convention.
 - Feynman test passed: the learner re-explained the mechanism without the technical word.
 - Ascent done: the solution rebuilt from confirmed truths, then compared to the real design.
-- Vault written; the independent critic's `lesson-gate.mjs` is green; two unprompted transfers before
-  advancing.
+- Vault written. Only for a MASTERY-CHECK or LESSON-BUILD: the independent critic's `lesson-gate.mjs` is
+  green, and a `mastered` claim has two unprompted transfers.
 
 Cross-links: `pedagogy-core.md` (the law every mode obeys), `feynman.md` (the explain-back loop and 6-type
 gap rubric), `socratic.md` (one-question-per-turn elenchus), `mastery-ladder.md` (placement and re-teach via

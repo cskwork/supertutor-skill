@@ -80,7 +80,7 @@ node templates/lesson-gate.mjs .supertutor/<topic>
 
 이 스크립트는 vault 제어 파일을 읽고 - 절대 추측하지 않음 - 여섯 개의 하위 gate를 순서대로 실행합니다. 하나라도 FAIL이면 전체 FAIL이며, 리포트에 그대로 표시되는 `file:line` 위반으로 출력됩니다. Exit 0 = 숙달 인증 가능.
 
-1. **Never-vague** (대표): 각 개념은 비어 있지 않고 전문 용어 없는 `definition`, 구체적인 `workedExample`(비어 있지 않고, 비유만이 아니며, 정의를 다시 진술한 것이 아님), 그리고 `restatementPrompt`를 가집니다.
+1. **Never-vague** (대표): 각 개념은 비어 있지 않고 전문 용어 없는 `definition`, 나열한 전문 용어마다 쉬운 말 풀이(`unpacked`), 구체적인 `workedExample`(비어 있지 않고, 비유만이 아니며, 정의를 다시 진술한 것이 아님), 그리고 `restatementPrompt`를 가집니다. 글자 검사는 한국어·중국어를 포함한 모든 문자에서 동작합니다.
 2. **Structure**: 채점된 각 재진술은 6유형 enum에서 하나의 `gapType`와 정확히 하나의 후속 질문을 가집니다 - 여러 질문 쏟기 없음, 채점되지 않은 재진술 없음.
 3. **Hint-ladder**: 기록된 Level-1과 Level-2 시도 전에 Level-3 바닥치기 없음; 모든 바닥치기 뒤에는 복구용 "왜 그런지 설명" 프롬프트가 따름; 안 배운 빈틈은 힌트 시도를 강요하지 않고 바로 설명함.
 4. **Modality-not-style**: 학습 스타일 표현("당신은 시각 학습자니까")이면 FAIL; 선택한 표현 방식은 `contentStructure` 근거를 가져야 함.
@@ -118,7 +118,12 @@ ln -s "$SRC" ~/.codex/skills/supertutor
 
 # Canonical repo verification:
 bash tests/run-all.sh
+
+# 선택, 모델 호출 비용 발생: 실제 모델로 대화 시나리오 실행
+node tests/eval/run-evals.mjs --only day15-new-chapter
 ```
+
+`tests/run-all.sh`는 비용 없이 오프라인으로 돌며, 가짜 모델로 평가 도구 자체도 점검합니다. 실제 평가(`tests/eval/README.md`)는 시나리오마다 모델을 한 번 호출하고, 답변과 스킬이 남긴 vault를 함께 검사합니다.
 
 이후 사용하는 agent CLI에서: `/supertutor <당신의 주제>`.
 
@@ -133,7 +138,7 @@ SKILL.md            얇은 라우터: never-vague 법칙, 8개 모드, 역할 �
 agents/             역할별 페르소나 하나씩: tutor.md (builder) - pedagogy-critic.md (독립 gate) - researcher.md (사실)
 reference/          pedagogy-core.md (상시 권위) - first-principles.md - feynman.md - socratic.md - modalities.md - mastery-ladder.md - cognitive-load.md - workspace.md - lessons.md - interview-check.md - review.md - sources.md
 templates/          lesson-gate.mjs (결정적 gate) - skill-frontmatter-gate.mjs - workspace/ (제어 파일 예시) - teach/assets/ (HTML 레슨 scaffold)
-tests/              컨트랙트 테스트 + fixtures/ (pass-vault, fail-vault) + run-all.sh 표준 검증기
+tests/              컨트랙트 테스트 + fixtures/ (pass-vault, fail-vault) + run-all.sh 표준 검증기 + eval/ (선택 실행 대화 시나리오)
 docs/               index.html 랜딩 페이지 + .nojekyll
 ```
 

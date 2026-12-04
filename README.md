@@ -131,8 +131,10 @@ node templates/lesson-gate.mjs .supertutor/<topic>
 It reads the vault control files - never guesses - and runs six sub-gates IN ORDER; any FAIL = overall
 FAIL, printed as `file:line` violations shown verbatim in the report. Exit 0 = mastery-certifiable.
 
-1. **Never-vague** (flagship): each concept has a non-empty jargon-free `definition`, a concrete
-   `workedExample` (not empty, not analogy-only, not a restated definition), and a `restatementPrompt`.
+1. **Never-vague** (flagship): each concept has a non-empty jargon-free `definition`, a plain `unpacked`
+   gloss for every listed jargon term, a concrete `workedExample` (not empty, not analogy-only, not a
+   restated definition), and a `restatementPrompt`. Text checks work in any script, including Korean and
+   Chinese.
 2. **Structure**: each graded restatement carries one `gapType` from the 6-type enum and exactly one
    follow-up question - no multi-question dumps, no ungraded restatements.
 3. **Hint-ladder**: no Level-3 bottom-out before a recorded Level-1 and Level-2 attempt; every bottom-out
@@ -182,7 +184,14 @@ ln -s "$SRC" ~/.codex/skills/supertutor
 
 # Canonical repo verification:
 bash tests/run-all.sh
+
+# Optional, costs model calls: run the conversational scenarios against a real model
+node tests/eval/run-evals.mjs --only day15-new-chapter
 ```
+
+`tests/run-all.sh` is free and offline; it also self-tests the eval harness with a fake model. The live
+eval (`tests/eval/README.md`) makes one model call per scenario and checks the reply and the vault the
+skill leaves behind.
 
 Then in your agent CLI: `/supertutor <your topic>`.
 
@@ -200,7 +209,7 @@ SKILL.md            thin router: never-vague law, the 8 modes, the role-separate
 agents/             one persona per role: tutor.md (builder) - pedagogy-critic.md (independent gate) - researcher.md (facts)
 reference/          pedagogy-core.md (always-on authority) - first-principles.md - feynman.md - socratic.md - modalities.md - mastery-ladder.md - cognitive-load.md - workspace.md - lessons.md - interview-check.md - review.md - sources.md
 templates/          lesson-gate.mjs (the deterministic gate) - skill-frontmatter-gate.mjs - workspace/ (control-file examples) - teach/assets/ (HTML lesson scaffold)
-tests/              contract tests + fixtures/ (pass-vault, fail-vault) + run-all.sh canonical verifier
+tests/              contract tests + fixtures/ (pass-vault, fail-vault) + run-all.sh canonical verifier + eval/ (opt-in live scenarios)
 docs/               index.html landing page + .nojekyll
 ```
 

@@ -47,7 +47,18 @@ function loadJson(file) {
   catch (e) { return { ok: false, error: e.message }; }
 }
 const isStr = (v) => typeof v === "string" && v.trim().length > 0;
-const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+// Unicode-aware: keep letters, combining marks (Devanagari/Thai vowel signs) and digits of every script;
+// drop punctuation.
+const norm = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
+// Word count for "too thin" checks, in any script. Intl.Segmenter finds word boundaries in scripts
+// written without spaces (Chinese, Japanese, Thai, Khmer ...); "线程" -> 2, a full Thai sentence -> ~10.
+const WORDS = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("und", { granularity: "word" }) : null;
+const contentUnits = (s) => WORDS
+  ? [...WORDS.segment(String(s || ""))].filter((w) => w.isWordLike).length
+  : norm(s).split(" ").filter(Boolean).length;
+const ISO_TS = (v) => typeof v === "string" &&
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(v) && Number.isFinite(Date.parse(v));
+const QUESTION_MARKS = /[?？]/g; // ASCII and full-width (Chinese/Japanese) question marks
 
 // ---- HTML lesson check (a lesson is an interactive, never-vague, paged book) -------------------------
 function checkHtmlLesson(file) {
@@ -81,8 +92,7 @@ function checkHtmlLesson(file) {
 function checkProgress(ladder, file) {
   const actions = ["teach", "check-understanding", "practice", "review", "resume"];
   const statuses = ["not-started", "taught", "practicing", "mastered"];
-  const timestamp = (v) => typeof v === "string" &&
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(v) && Number.isFinite(Date.parse(v));
+  const timestamp = ISO_TS;
   const optional = (v, check) => v === undefined || v === null || check(v);
   const error = (loc, message) => fail(file, loc, `progress: ${message}`);
   if (!optional(ladder.delivery, (v) => ["terminal-text", "html-card"].includes(v))) error("delivery", "unknown delivery");
@@ -152,15 +162,15 @@ function checkVault(dir) {
     if (!isStr(c.definition)) { fail(claimsFile, id, "never-vague: empty definition"); }
     else {
       // circular: definition just repeats the id/term
-      const defWords = norm(c.definition).split(" ").filter(Boolean);
-      if (norm(c.definition) === norm(id) || defWords.length < 4)
+      if (norm(c.definition) === norm(id) || contentUnits(c.definition) < 4)
         fail(claimsFile, id, "never-vague: definition is circular/too thin (restates the name, < 4 plain words)");
-      // undefined jargon: every declared jargon term must be unpacked in the definition or unpacked{} map
+      // undefined jargon: every declared jargon term needs its own plain-language entry in unpacked{}.
+      // Merely repeating the term inside the definition is not unpacking it.
       const unpacked = c.unpacked && typeof c.unpacked === "object" ? c.unpacked : {};
       for (const t of c.jargonTerms || []) {
-        const inDef = norm(c.definition).includes(norm(t));
-        const inMap = isStr(unpacked[t]);
-        if (!inMap && !inDef) fail(claimsFile, id, `never-vague: jargon term "${t}" used but never unpacked`);
+        const u = unpacked[t];
+        if (!isStr(u) || norm(u) === norm(t) || contentUnits(u) < 2)
+          fail(claimsFile, id, `never-vague: jargon term "${t}" used but never unpacked -- add unpacked["${t}"] in plain words`);
       }
     }
     const ex = c.workedExample;
@@ -183,7 +193,7 @@ function checkVault(dir) {
     if (g.gapType && g.gapType !== "none") {
       if (!isStr(g.followUpQuestion)) fail(claimsFile, loc, "structure: a gap was named but no follow-up question");
       else {
-        const qs = (g.followUpQuestion.match(/\?/g) || []).length;
+        const qs = (g.followUpQuestion.match(QUESTION_MARKS) || []).length;
         if (qs > 1 || /\n\s*[-*\d]/.test(g.followUpQuestion)) fail(claimsFile, loc, "structure: return exactly ONE Socratic question, not a dump");
       }
     }
@@ -191,7 +201,7 @@ function checkVault(dir) {
 
   // 3. HINT-LADDER: no bottom-out before point+teach; recovery after bottom-out; level down on IDK -----
   const turns = Array.isArray(claims.turns) ? claims.turns : [];
-  const seen = new Map(); // stuckPoint -> max level reached
+  const seen = new Map(); // stuckPoint -> Set of practice hint levels already given
   turns.forEach((t, i) => {
     const sp = t.stuckPoint || "(stuck)";
     if (t.phase !== undefined && !["teach", "practice"].includes(t.phase))
@@ -201,15 +211,23 @@ function checkVault(dir) {
         fail(claimsFile, `turns[${i}]`, "hint-ladder: direct teaching must omit hintLevel");
       if (!isStr(t.conceptId) || !concepts.some((c) => c.id === t.conceptId))
         fail(claimsFile, `turns[${i}]`, "hint-ladder: teaching event needs a recorded conceptId with definition/example");
-      seen.delete(sp); // Teaching is not a practice answer; subsequent practice starts fresh.
+      // Teaching is not a practice answer; practice after it starts a fresh ladder. A teach turn naming a
+      // stuck point resets that one; a teach turn without one resets every open ladder.
+      if (t.stuckPoint) seen.delete(sp); else seen.clear();
       return;
     }
-    const lvl = Number(t.hintLevel);
+    const hasLevel = t.hintLevel !== undefined && t.hintLevel !== null;
+    if (hasLevel && ![1, 2, 3].includes(t.hintLevel))
+      fail(claimsFile, `turns[${i}]`, `hint-ladder: hintLevel must be the number 1, 2 or 3 (got ${JSON.stringify(t.hintLevel)})`);
+    const lvl = hasLevel && [1, 2, 3].includes(t.hintLevel) ? t.hintLevel : NaN;
+    const given = seen.get(sp) || new Set();
+    if (lvl === 2 && !given.has(1))
+      fail(claimsFile, `turns[${i}]`, `hint-ladder: Level-2 principle hint on "${sp}" before a Level-1 pointing hint`);
     if (lvl === 3) {
-      if ((seen.get(sp) || 0) < 2) fail(claimsFile, `turns[${i}]`, `hint-ladder: Level-3 bottom-out on "${sp}" before a Level-1 and Level-2 attempt`);
+      if (!given.has(1) || !given.has(2)) fail(claimsFile, `turns[${i}]`, `hint-ladder: Level-3 bottom-out on "${sp}" before a Level-1 and Level-2 attempt`);
       if (!isStr(t.recoveryPrompt)) fail(claimsFile, `turns[${i}]`, "hint-ladder: bottom-out without a 'now explain why' recovery prompt");
     }
-    if (lvl) seen.set(sp, Math.max(seen.get(sp) || 0, lvl));
+    if ([1, 2, 3].includes(lvl)) { given.add(lvl); seen.set(sp, given); }
     if (t.learnerIDK === true) {
       const next = turns[i + 1];
       if (next && next.phase !== "teach" && Number(next.hintLevel) >= lvl && (next.stuckPoint || "(stuck)") === sp)
@@ -225,7 +243,8 @@ function checkVault(dir) {
 
   // 5. MASTERY: >=2 unprompted novel transfers before mastered; re-teach changes representation -------
   let ladder = {};
-  if (existsSync(ladderFile)) {
+  if (!existsSync(ladderFile)) fail(ladderFile, "load", "missing ladder-state.json -- a vault has all three control files (seed from templates/workspace/)");
+  else {
     const lr = loadJson(ladderFile);
     if (!lr.ok) fail(ladderFile, "load", `unreadable ladder-state.json (${lr.error})`);
     else ladder = lr.data || {};
@@ -240,6 +259,18 @@ function checkVault(dir) {
         const reps = m.reteachHistory.map((r) => r.representationId).filter(Boolean);
         if (new Set(reps).size < reps.length) fail(ladderFile, m.id || "(mastered)", "mastery: a re-teach reused the failed representation id -- re-teach via a DIFFERENT representation");
       }
+    }
+    // reviewSchedule: legacy {conceptId, due:"1d"} stays valid; dueAt (absolute, ISO with timezone) is
+    // what lets a returning session tell due from not-yet-due, so validate it whenever present.
+    if (ladder.reviewSchedule !== undefined && !Array.isArray(ladder.reviewSchedule))
+      fail(ladderFile, "reviewSchedule", "must be an array");
+    for (const [i, r] of (Array.isArray(ladder.reviewSchedule) ? ladder.reviewSchedule : []).entries()) {
+      const loc = `reviewSchedule[${i}]`;
+      if (!r || !isStr(r.conceptId)) { fail(ladderFile, loc, "review: missing conceptId"); continue; }
+      if (r.dueAt !== undefined && r.dueAt !== null && !ISO_TS(r.dueAt))
+        fail(ladderFile, loc, "review: dueAt must be an ISO timestamp with timezone");
+      if (r.dueAt == null && !isStr(r.due))
+        fail(ladderFile, loc, "review: needs dueAt (ISO timestamp) or legacy due interval");
     }
   }
 
